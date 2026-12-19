@@ -1,38 +1,46 @@
 @extends('layouts.app')
 @section('title', 'Students')
 @section('content')
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-        <input type="search" id="student-search" placeholder="Search students..." autocomplete="off">
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 md:text-3xl">Students</h1>
+            <p class="mt-1 text-sm text-gray-600">View, search and manage students.</p>
+        </div>
+        <a href="{{ route('students.create') }}" class="w-full rounded-md bg-blue-600 px-4 py-2 text-center text-sm font-medium text-white hover:bg-blue-700 sm:w-auto">Create Student</a>
     </div>
 
-    <p id="student-error" style="color: red; display: none;"></p>
+    <div class="mb-4">
+        <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
+        <input type="search" id="student-search" placeholder="Search students..." autocomplete="off"
+            class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 md:max-w-md">
+    </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-            <tr>
-                <td colspan="5">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+    <p id="student-error" class="mb-4 text-sm text-red-600" style="display: none;"></p>
 
-    <div id="student-pagination">
-        <button type="button" id="student-previous" class="btn" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" class="btn">Next</button>
+    <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
+        <table class="w-full min-w-[600px] text-left text-sm">
+            <thead class="border-b border-gray-200 bg-gray-100 text-gray-700">
+                <tr>
+                    <th class="px-4 py-3 font-semibold">ID</th>
+                    <th class="px-4 py-3 font-semibold">Name</th>
+                    <th class="px-4 py-3 font-semibold">Email</th>
+                    <th class="px-4 py-3 font-semibold">Phone</th>
+                    <th class="px-4 py-3 font-semibold">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="student-table-body">
+                {{-- Students will be loaded using Fetch API --}}
+                <tr>
+                    <td colspan="5" class="px-4 py-8 text-center text-gray-500">Loading students...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="student-pagination" class="mt-4 flex items-center justify-between gap-3">
+        <button type="button" id="student-previous" class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50" disabled>Previous</button>
+        <span id="student-page" class="text-sm text-gray-600">Page 1</span>
+        <button type="button" id="student-next" class="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-50">Next</button>
     </div>
 @endsection
 
@@ -119,7 +127,7 @@
         if (data.students.length === 0) {
             studentTableRows = `
                 <tr>
-                    <td colspan="5">No students found.</td>
+                    <td colspan="5" class="px-4 py-8 text-center text-gray-500">No students found.</td>
                 </tr>
             `;
             return studentTableRows;
@@ -127,14 +135,14 @@
 
         data.students.forEach(student => {
             studentTableRows += `
-                <tr>
-                    <td>${student.id}</td>
-                    <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.email)}</td>
-                    <td>${escapeHtml(student.phone)}</td>
-                    <td>
-                        <a href="/students/${student.id}">View</a>
-                        <a href="/students/${student.id}/edit">Edit</a>
+                <tr class="border-b border-gray-200 hover:bg-gray-50">
+                    <td class="px-4 py-3">${student.id}</td>
+                    <td class="px-4 py-3 font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                    <td class="px-4 py-3">${escapeHtml(student.email)}</td>
+                    <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.phone)}</td>
+                    <td class="whitespace-nowrap px-4 py-3">
+                        <a href="/students/${student.id}" class="rounded-md border border-gray-300 bg-white px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100">View</a>
+                        <a href="/students/${student.id}/edit" class="rounded-md border border-gray-300 bg-white px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-100">Edit</a>
                     </td>
                 </tr>
             `;
